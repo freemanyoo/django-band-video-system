@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  band-downloader:
+    build: .
+    container_name: band-downloader
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Seoul
+    env_file:
+      - .env
+    volumes:
+      - /volume4/media/lectures:/data/downloads
+      - /volume1/docker/data:/app/data
+      - /volume1/docker/logs:/var/log/band-downloader
+      - /volume1/docker/config:/app/config
+    ports:
+      - "5000:5000"
+    networks:
+      - band-network
+
+networks:
+  band-network:
+    driver: bridge
